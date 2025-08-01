@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions
+            function check(answer) {
+                const buttons = document.querySelectorAll('button');
+                buttons.forEach(button => {
+                    button.style.backgroundColor = '#d9edff';
+                });
+
+                const button = document.getElementById(answer);
+                const result = document.getElementById("correct");
+                if (answer === "3") {
+                    button.style.backgroundColor = "green";
+                    result.innerText = "Correct!";
+                } else {
+                    button.style.backgroundColor = "red" ;
+                    result.innerText = "Incorrect!";
+                }
+            }
+            function checkfree() {
+                const answer = document.getElementById("box");
+                const result = document.getElementById("correctfree");
+
+                const correctAnswer = "to";
+
+                answer.innerText = "";
+                answer.style.backgroundColor = "#f5f5f5";
+
+                // Compare the user's input with the correct answer
+                if (answer.value === "promote") {
+                    result.innerText = "Correct!";
+                    answer.style.backgroundColor = "green"; // Set text to green if correct
+                } else {
+                    result.innerText = "Incorrect!";
+                    answer.style.backgroundColor = "red"; // Set text to red if incorrect
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <h3>What element was used to define the duration of a second?</h3>
+                <h4 id="correct"></h4>
+                <button id="1" onclick='check("1")'>Radium</button>
+                <button id="2" onclick='check("2")'>Francium</button>
+                <button id="3" onclick='check("3")'>Cesium</button>
+                <button id="4" onclick='check("4")'>Molybdenum</button>
+                <!-- TODO: Add multiple choice question here -->
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <h3>What is the 26th word of the Preamble to the US Constitution?</h3>
+                <h4 id="correctfree"></h4>
+                <input id="box">
+                <button onclick='checkfree()'>Check Answer</button>
+                <!-- TODO: Add free response question here -->
+            </div>
+        </div>
+    </body>
+</html>
